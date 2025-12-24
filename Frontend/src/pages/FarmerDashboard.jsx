@@ -296,9 +296,10 @@ const FarmerDashboard = () => {
             setNewLand({ crop: '', soilType: '', area: '', latitude: '', longitude: '' });
             fetchDashboardData();
         } catch (error) {
+            console.error("Land Registration Error:", error);
             toast({
                 title: "Error",
-                description: "Failed to register land. Please try again.",
+                description: `Failed to register: ${error.message}`,
                 variant: "destructive",
             });
         }

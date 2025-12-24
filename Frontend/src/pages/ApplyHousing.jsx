@@ -162,6 +162,30 @@ const ApplyHousing = () => {
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
+    const validateStep = (currentStep) => {
+        if (currentStep === 1) {
+            if (!formData.familySize || !formData.annualIncome || !formData.category) {
+                toast({ title: "Missing Information", description: "Please fill all details in this section.", variant: "destructive" });
+                return false;
+            }
+        }
+        if (currentStep === 2) {
+            const requiredFields = ['state', 'district', 'block', 'gramPanchayat', 'village'];
+            const missing = requiredFields.filter(field => !formData[field]);
+            if (missing.length > 0) {
+                toast({ title: "Missing Address Details", description: "Please complete the address section.", variant: "destructive" });
+                return false;
+            }
+        }
+        return true;
+    };
+
+    const handleNext = (nextStep) => {
+        if (validateStep(step)) {
+            setStep(nextStep);
+        }
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -274,7 +298,7 @@ const ApplyHousing = () => {
                                         </Select>
                                     </div>
                                 </div>
-                                <Button type="button" onClick={() => setStep(2)} className="w-full mt-4">Next Step →</Button>
+                                <Button type="button" onClick={() => handleNext(2)} className="w-full mt-4">Next Step →</Button>
                             </div>
 
                             {/* SECTION B: ADDRESS DETAILS */}
@@ -331,7 +355,7 @@ const ApplyHousing = () => {
                                 </div>
                                 <div className="flex gap-4 mt-4">
                                     <Button type="button" variant="outline" onClick={() => setStep(1)} className="w-1/2">← Back</Button>
-                                    <Button type="button" onClick={() => setStep(3)} className="w-1/2">Next Step →</Button>
+                                    <Button type="button" onClick={() => handleNext(3)} className="w-1/2">Next Step →</Button>
                                 </div>
                             </div>
 

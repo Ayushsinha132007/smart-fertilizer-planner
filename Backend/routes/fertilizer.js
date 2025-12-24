@@ -12,7 +12,11 @@ const checkFarmer = async (req, res, next) => {
     // For now, we assume req.headers['user-id'] is passed.
     // In a real app, verify JWT.
     const userId = req.headers['user-id'];
-    if (!userId) return res.status(401).json({ message: 'Unauthorized: No User ID' });
+    console.log('[DEBUG] checkFarmer - User ID:', userId);
+    if (!userId) {
+        console.log('[DEBUG] checkFarmer - No User ID found in headers');
+        return res.status(401).json({ message: 'Unauthorized: No User ID' });
+    }
 
     try {
         req.user = { id: userId, role: 'farmer' };
@@ -53,6 +57,7 @@ const checkAdmin = async (req, res, next) => {
 // 1. Add Land Parcel
 router.post('/land', checkFarmer, async (req, res) => {
     try {
+        console.log('[DEBUG] Adding Land Parcel:', req.body);
         const { area, crop, soilType, latitude, longitude } = req.body;
         const land = new LandParcel({
             farmerId: req.user._id,
@@ -66,6 +71,7 @@ router.post('/land', checkFarmer, async (req, res) => {
         await land.save();
         res.status(201).json(land);
     } catch (err) {
+        console.error('[DEBUG] Add Land Error:', err.message);
         res.status(500).json({ message: err.message });
     }
 });
